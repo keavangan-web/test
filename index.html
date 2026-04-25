@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS PT</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div class="header">Our Multicultural Heritage</div>
+
+<div class="gallery-wrapper">
+    <div class="gallery" id="gallery-1"></div>
+    <div class="gallery" id="gallery-2"></div>
+    <div class="gallery" id="gallery-3"></div>
+    <div class="gallery" id="gallery-4"></div>
+</div>
+
+<script>
+/* ---------- AUTO SCROLL ---------- */
+const scrollSpeed = 0.6;
+
+function autoScroll() {
+    window.scrollBy(0, scrollSpeed);
+    requestAnimationFrame(autoScroll);
+}
+requestAnimationFrame(autoScroll);
+
+/* ---------- IMAGE SOURCES ---------- */
+const list = [ "https://th-thumbnailer.cdn-si-edu.com/d6fDw85-UC_9W4TDM1ej1iNJtk4=/fit-in/1072x0/filters:focal(1002x1249:1003x1250)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/45/e4/45e4b95c-c638-4bc1-944b-49573183a2a2/chinatown_buddha_tooth_relic_temple__museum_1.png", "https://th-thumbnailer.cdn-si-edu.com/pJhQpnyEw4U2CDbYOiIrR822Y6s=/fit-in/1072x0/filters:focal(1002x1249:1003x1250)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/c3/52/c352c390-1070-4b45-ac3d-1b5aff09a69d/singapore-stb_mid-autumnfestivalmural_2.png", "https://th-thumbnailer.cdn-si-edu.com/hyvytbkvimeLYDsqU2YJrTvj0KA=/fit-in/1072x0/filters:focal(1000x629:1001x630)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/77/6d/776d2198-4ce2-48df-a0eb-38fee18ec42c/singapore-hr_stb_47454_peranakan_shophouse.png", "https://th-thumbnailer.cdn-si-edu.com/lZdJP4KDOda94scHGvyJyRRC6JY=/fit-in/1072x0/filters:focal(1000x629:1001x630)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/55/c9/55c9121e-4f42-4c83-b1a2-5fe1f313b689/singapore-stb_singapores_haji_lane_shopping_street_4.png", "https://th-thumbnailer.cdn-si-edu.com/yysCpXCGJUrNVj1k3yKE_16Vj3c=/fit-in/1072x0/filters:focal(1000x629:1001x630)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/69/9d/699d10b9-4710-47b4-8e3c-63143e0932d9/singapore-hill_street_tai_hwa_pork_noodle-1_1.png", "https://www.freepik.com/premium-photo/group-woman-malay-chinese-indian-malaysian-hug-friends-togetherness-unity-outdoor-green-park-lake-nature_411382536.htm#fromView=keyword&page=1&position=40&uuid=07ff30f6-68ac-4179-9eac-5524162e8801&query=Multicultural+singapore", "https://media.istockphoto.com/id/820814900/photo/people-waiting-to-cross-a-street.jpg?s=612x612&w=0&k=20&c=wuYRijsP6XD3EJsi12HkCLb6Rie9u35hYzsqe6dqd8k=", "https://media.istockphoto.com/id/518872969/photo/traditional-colorful-chinese-lion.jpg?s=612x612&w=0&k=20&c=cq1HZa2lqW4v9bydX0EgkjsUZ5ywd89mNbfA8jiW-N0=", "https://media.istockphoto.com/id/615390094/photo/ancient-house-at-little-india-district-in-singapore.jpg?s=612x612&w=0&k=20&c=M481_xoP-lM5aKJgCG7jBuTFtP9x0Q62ZGDQ77mfXJw=", "https://media.istockphoto.com/id/1145769091/photo/the-shop-on-the-street-market-after-sunset.jpg?s=612x612&w=0&k=20&c=VGYkPsArAL6wOSLvIytbgQDN8skqymllgVF_RZYyDCA=", "https://media.gettyimages.com/id/1816287297/photo/business-lively-exchange-between-agent-and-clients-during-financial-consultation.jpg?s=612x612&w=0&k=20&c=vY1zcW2EZ32_yd-7JvpXCLvceUTjlGOhmEklCagHCG4=", "https://thumbs.dreamstime.com/b/flag-singapore-intergration-multicultural-group-young-people-flag-singapore-intergration-multicultural-group-147182427.jpg?w=992", "https://static.wixstatic.com/media/60409b_ba5077e499324d5a8a32feed77c1d1ba~mv2.jpg/v1/fill/w_740,h_416,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/60409b_ba5077e499324d5a8a32feed77c1d1ba~mv2.jpg", "https://harindabama.com/wp-content/uploads/2014/10/mc01.jpg?w=1088&h=752", "https://harindabama.com/wp-content/uploads/2014/10/mc03.jpg?w=1125&h=777", "https://images.travelandleisureasia.com/wp-content/uploads/sites/4/2024/10/29143158/Orchard-Road-Singapore.jpg?tr=w-1366,f-jpg,pr-true", "https://images.travelandleisureasia.com/wp-content/uploads/sites/4/2024/10/29143704/Merci-Marcel-Orchard-Road-Singapore.jpg?tr=w-1920", "https://i0.wp.com/ugoceiphotography.com/wp-content/uploads/2018/09/20180826-X10S1167.jpg?resize=682%2C1024&ssl=1", "https://i0.wp.com/ugoceiphotography.com/wp-content/uploads/2018/09/20180826-X10S1176.jpg?resize=768%2C512&ssl=1", "https://i0.wp.com/ugoceiphotography.com/wp-content/uploads/2018/09/20180826-X10S1181.jpg?resize=768%2C512&ssl=1", "https://i0.wp.com/ugoceiphotography.com/wp-content/uploads/2018/09/20180909-_DSF9895.jpg?resize=768%2C512&ssl=1", "https://i0.wp.com/ugoceiphotography.com/wp-content/uploads/2018/09/20180908-_DSF9684-2.jpg?resize=768%2C497&ssl=1", "https://img.freepik.com/free-photo/close-up-japanese-family-having-fun_23-2149089421.jpg?semt=ais_hybrid&w=740&q=80", "https://cassette.sphdigital.com.sg/image/thinkchina/362819723dccb41da3b1cc478a65863da5944613d1d966f77d786516db8c7bbf", "https://isomer-user-content.by.gov.sg/99/6e757949-64b4-409a-b005-50f058f551e7/yin-harmony-artseverywhere-cdc-mccy-kaya-4.jpg", "https://isomer-user-content.by.gov.sg/99/78639c44-951b-4ba1-b81f-e189923b8b63/yin-harmony-artseverywhere-cdc-mccy-kaya-1.jpeg", "https://cassette.sphdigital.com.sg/image/thepeak/1102988e03d21afc224ebaa82abb48d11e93557a56bd707cab7b4ad99df37f59?w=1000&q=85", ];
+
+const galleries = [
+    document.getElementById("gallery-1"),
+    document.getElementById("gallery-2"),
+    document.getElementById("gallery-3"),
+    document.getElementById("gallery-4")
+];
+
+/* ---------- HELPERS ---------- */
+function randomImage() {
+    return list[Math.floor(Math.random() * list.length)];
+}
+
+function appendImages(batchSize = 4) {
+    galleries.forEach(gallery => {
+        for (let i = 0; i < batchSize; i++) {
+            const img = document.createElement("img");
+            img.src = randomImage();
+            img.className = "gallery-img";
+            img.loading = "lazy";
+            gallery.appendChild(img);
+        }
+    });
+}
+
+/* ---------- INITIAL LOAD ---------- */
+appendImages(6);
+
+/* ---------- INFINITE APPEND ---------- */
+window.addEventListener("scroll", () => {
+    const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.body.offsetHeight - 800;
+
+    if (nearBottom) {
+        appendImages(4);
+    }
+});
+</script>
+
+</body>
+</html>
